@@ -1,3 +1,14 @@
 [aliases]
 tug = ["bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to", "@"]
 tug- = ["bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to", "@-"]
+
+# Publish the current jj state to the git upstream: advance branch bookmarks to
+# the last non-empty change at/below @ (the finalized tip), then push tracked
+# bookmarks. Idle-safe: an empty working-copy placeholder is skipped by
+# ~empty(), unlike tug (which targets @) and tug- (which targets @-).
+# --allow-backwards lets it recover from a bare `jj tug` that parked a bookmark
+# on the empty placeholder; the remote-side safety checks still guard pushes.
+publish = [
+	"util", "exec", "--", "sh", "-c",
+	"jj bookmark move --from 'heads(::@ & bookmarks())' --to 'latest(::@ & ~empty())' --allow-backwards && jj git push --tracked",
+]
