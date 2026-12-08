@@ -2,6 +2,17 @@
 tug = ["bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to", "@"]
 tug- = ["bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to", "@-"]
 
+# Pull updates from the git upstream: fetch remotes, then rebase the current
+# branch and working copy onto trunk() (e.g. master@origin or main@origin).
+# Works whether @ is an empty placeholder, a dirty working copy, or sits atop
+# unpushed commits (including when the local trunk bookmark diverged).
+# --skip-emptied drops commits whose changes are already in trunk() while
+# keeping an already-empty @.
+pull = [
+	"util", "exec", "--", "sh", "-c",
+	"jj git fetch && jj rebase --onto 'trunk()' --skip-emptied",
+]
+
 # Publish the current jj state to the git upstream: advance branch bookmarks to
 # the last non-empty change below @ (the finalized tip), then push tracked
 # bookmarks. The target deliberately excludes @ itself, so the working copy is
