@@ -11,8 +11,8 @@ cursor-style = block
 cursor-style-blink = false
 shell-integration-features = no-cursor
 
-# Audio
-desktop-notifications = false
+# Notifications
+desktop-notifications = true
 
 # Window Layout
 window-padding-x = 4
@@ -26,8 +26,9 @@ working-directory = home
 window-inherit-working-directory = false
 tab-inherit-working-directory = false
 
-# macOS icon
+# macOS
 macos-icon=xray
+macos-titlebar-style = tabs
 
 # Color Scheme
 background = #1a1a1a
